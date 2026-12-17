@@ -33,7 +33,7 @@ public class InventoryManager {
                     String[] parts = line.split(",");
                     String type = parts[0].trim();
                     String brand = parts[1].trim();
-                    
+
                     String color = parts[2].trim();
                     double weight = Double.parseDouble(parts[3].trim());
                     double price = Double.parseDouble(parts[4].trim());
@@ -86,16 +86,13 @@ public class InventoryManager {
             boolean enoughWeight = spool.getWeightRemainingGrams() >= job.getRequiredGrams();
 
             if (tempOk == false) {
-                System.out.println(" Too Hot " + spool.getMaterial() + " needs to be b/w "
-                        + spool.getMinNozzleTemp() + " and " + job.getPrinterMaxTemp());
+                System.out.println(" Too Hot " + spool.getMaterial() + " needs to be b/w "+ spool.getMinNozzleTemp() + " and " + job.getPrinterMaxTemp());
             } else if (enoughWeight == false) {
-                System.out.println(" Low Weight " + spool.getMaterial() + " (" + spool.getColor()
-                        + ") has " + spool.getWeightRemainingGrams() + "g, needs " + job.getRequiredGrams() + "g");
+                System.out.println(" Low Weight " + spool.getMaterial() + " (" + spool.getColor() + ") has " + spool.getWeightRemainingGrams() + "g, needs " + job.getRequiredGrams() + "g");
             } else {
                 anyMatch = true;
                 double cost = job.calculateTotalJobCost(spool);
-                System.out.println(" Ready " + spool.getMaterial() + " - " + spool.getBrand()
-                        + " (" + spool.getColor() + ") = $" + String.format("%.2f", cost));
+                System.out.println(" Ready " + spool.getMaterial() + " - " + spool.getBrand() + " (" + spool.getColor() + ") = $" + String.format("%.2f", cost));
             }
         }
 
